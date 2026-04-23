@@ -11,7 +11,7 @@ accel_sim_framework::accel_sim_framework(std::string config_file,
   const char *argv[] = {"accel-sim.out", "-config", config_file.c_str(),
                         "-trace", trace_file.c_str()};
 
-  gpgpu_sim *m_gpgpu_sim =
+  m_gpgpu_sim =
       gpgpu_trace_sim_init_perf_model(argc, argv, m_gpgpu_context, &tconfig);
   m_gpgpu_sim->init();
 
@@ -167,6 +167,11 @@ unsigned accel_sim_framework::simulate() {
     finished_kernel_uid = m_gpgpu_sim->finished_kernel();
   } while (active && !finished_kernel_uid);
   return finished_kernel_uid;
+}
+
+void accel_sim_framework::inject_memcpy_to_gpu(size_t dst_start_addr,
+                                               size_t count) {
+  m_gpgpu_sim->perf_memcpy_to_gpu(dst_start_addr, count);
 }
 
 trace_kernel_info_t *accel_sim_framework::create_kernel_info(kernel_trace_t *kernel_trace_info,

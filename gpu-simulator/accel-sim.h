@@ -7,8 +7,8 @@
 #include <string>
 #include <vector>
 
-#include "../ISA_Def/trace_opcode.h"
-#include "../trace-parser/trace_parser.h"
+#include "ISA_Def/trace_opcode.h"
+#include "trace-parser/trace_parser.h"
 #include "abstract_hardware_model.h"
 #include "cuda-sim/cuda-sim.h"
 #include "gpgpu-sim/gpu-sim.h"
@@ -16,7 +16,7 @@
 #include "gpgpu_context.h"
 #include "gpgpusim_entrypoint.h"
 #include "option_parser.h"
-#include "trace_driven.h"
+#include "trace-driven/trace_driven.h"
 
 class accel_sim_framework {
  public:
@@ -46,6 +46,7 @@ class accel_sim_framework {
   void parse_commandlist();
   void cleanup(unsigned finished_kernel);
   unsigned simulate();
+  void inject_memcpy_to_gpu(size_t dst_start_addr, size_t count);
   trace_kernel_info_t *create_kernel_info(kernel_trace_t *kernel_trace_info,
                                           gpgpu_context *m_gpgpu_context,
                                           trace_config *config,
